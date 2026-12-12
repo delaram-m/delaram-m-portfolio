@@ -1,18 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { approvedPortfolioRepository } from "./portfolio-repositories";
 
 type RepoMedia = { url: string; kind: "image" | "pdf" } | null;
-
-function parseRepo(repoUrl: string) {
-  try {
-    const u = new URL(repoUrl);
-    if (!u.hostname.endsWith("github.com")) return null;
-    const [owner, repo] = u.pathname.replace(/^\/+|\/+$/g, "").split("/");
-    if (!owner || !repo) return null;
-    return { owner, repo: repo.replace(/\.git$/, "") };
-  } catch {
-    return null;
-  }
-}
 
 const MEDIA_RE = /\.(png|jpe?g|gif|webp|svg|pdf)(\?[^\s)"']*)?$/i;
 
@@ -41,9 +31,13 @@ function extractFirstMedia(markdown: string): string | null {
 }
 
 export const getRepoReadmeMedia = createServerFn({ method: "GET" })
-  .inputValidator((data: { repoUrl: string }) => data)
+  .inputValidator((data: unknown) => z.object({
+    repoUrl: z.string().max(200).refine((url) => approvedPortfolioRepository(url) !== null, {
+      message: "Only portfolio repositories support previews.",
+    }),
+  }).parse(data))
   .handler(async ({ data }): Promise<RepoMedia> => {
-    const parsed = parseRepo(data.repoUrl);
+    const parsed = approvedPortfolioRepository(data.repoUrl);
     if (!parsed) return null;
     const { owner, repo } = parsed;
 
@@ -56,7 +50,7 @@ export const getRepoReadmeMedia = createServerFn({ method: "GET" })
 
     let markdown: string | null = null;
     try {
-      const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/readme`, { headers });
+      const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/readme`, { headers, redirect: "error" });
       if (res.ok) markdown = await res.text();
     } catch {
       markdown = null;
@@ -71,7 +65,7 @@ export const getRepoReadmeMedia = createServerFn({ method: "GET" })
       );
       for (const candidate of candidates) {
         try {
-          const raw = await fetch(candidate);
+          const raw = await fetch(candidate, { redirect: "error" });
           if (raw.ok) {
             markdown = await raw.text();
             break;
@@ -91,6 +85,7 @@ export const getRepoReadmeMedia = createServerFn({ method: "GET" })
     let url = found;
     if (!/^https?:\/\//i.test(url)) {
       const meta = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+        redirect: "error",
         headers: { Accept: "application/vnd.github+json", "User-Agent": "portfolio-site" },
       });
       const branch = meta.ok ? ((await meta.json()) as { default_branch?: string }).default_branch ?? "main" : "main";

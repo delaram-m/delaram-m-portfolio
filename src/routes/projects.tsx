@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, FolderOpen } from "lucide-react";
 import { getRepoReadmeMedia } from "@/lib/repoImage.functions";
+import { portfolioRepositories } from "@/lib/portfolio-repositories";
 import essencePhoto from "@/assets/the-essence-back.jpg.asset.json";
 import { SkillFilter } from "@/components/SkillFilter";
 
@@ -36,26 +37,26 @@ const projects: Project[] = [
     skills: ["Database Design", "Database Implementation", "SQL", "Python"],
     title: "Library Database",
     description: "Design and implementation of a relational database for a public library's catalogue and circulation data ",
-    repoUrl: "https://github.com/Delaram-M/library-database",
+    repoUrl: portfolioRepositories.libraryDatabase,
   },
   {
     skills: ["Data Querying", "Data Analysis", "SQL"],
     title: "Digital Media Store Analysis",
     description:
       "Addressing key business questions regarding a media store's sales covering revenue, customer spending, and employee performance ",
-    repoUrl: "https://github.com/Delaram-M/digital-media-store-analysis",
+    repoUrl: portfolioRepositories.digitalMediaStore,
   },
   {
     skills: ["Data Visualization", "Data Analysis", "Power BI"],
     title: "Coffee Vending Machine Sales Report",
     description: "Addressing key business questions covering product performance, refill timing, and marketing campaign focus areas",
-    repoUrl: "https://github.com/Delaram-M/coffee-vending-machine-sales-report",
+    repoUrl: portfolioRepositories.coffeeVendingMachine,
   },
   {
     skills: ["Data Analysis", "Data Visualization", "Excel"],
     title: "Video Game Sales Analysis",
     description: "Addressing key business questions covering sales tier classification, genre efficiency, and regional sales correlations",
-    repoUrl: "https://github.com/Delaram-M/video-game-sales-analysis",
+    repoUrl: portfolioRepositories.videoGameSales,
   },
   {
     skills: ["Data Analysis", "Data Visualization", "Python", "Jupyter Notebook"],

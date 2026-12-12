@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Resolve ongoing experience spans with the shared date helper; keep display dates separate so open-ended labels need no invented end date.
+- Keep project repository links in the shared portfolio repository inventory; server preview requests accept only that inventory to prevent caller-selected outbound fetches.

@@ -1,4 +1,5 @@
 # Tasks
 
-- [x] Remove the misleading 2027 year line at the end of December 2026.
-- [x] Verify the year boundaries with tests and the running Experience page.
+- [x] Restrict repository previews to the portfolio's existing repositories.
+- [x] Test rejected requests and approved raw README fallback; check the Projects page.
+- [x] Mark only the selected security finding as fixed.
