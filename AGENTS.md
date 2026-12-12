@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Resolve ongoing experience spans with the shared date helper; keep display dates separate so open-ended labels need no invented end date.

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { experienceEndDate } from "@/lib/experience-dates";
 
 export const Route = createFileRoute("/experience")({
   staticData: { sitemap: true },
@@ -76,12 +77,21 @@ type ExperienceInput = {
   start?: [number, number] | [number, number, number];
   /** same shape as start — omit for a single-month role */
   end?: [number, number] | [number, number, number];
+  /** Open-ended role; its bar extends through the current month. */
+  ongoing?: boolean;
   /** shown instead of the auto-formatted start - end dates (e.g. "Summer of 2022") */
   displayDates?: string;
   volunteer?: boolean;
 };
 
 const experiences: ExperienceInput[] = [
+  {
+    title: "Technical Consultant Trainee",
+    org: "Jarvis Consulting Group",
+    start: [2026, 11],
+    ongoing: true,
+    displayDates: "November 2026 -",
+  },
   {
     title: "Graduate Research Student",
     org: "University of Waterloo",
@@ -276,7 +286,7 @@ function buildLayout() {
       continue;
     }
     const start = toPosition(e.start, "start");
-    const end = e.end ? toPosition(e.end, "end") : toPosition(e.start, "end");
+    const end = toPosition(experienceEndDate(e.start, e.end, Boolean(e.ongoing)), "end");
     const startLabel = formatMonth(monthIndex(e.start[0], e.start[1]));
     const endLabel = e.end ? formatMonth(monthIndex(e.end[0], e.end[1])) : startLabel;
     dated.push({
