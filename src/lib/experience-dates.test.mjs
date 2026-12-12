@@ -1,6 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { experienceEndDate } from "./experience-dates.ts";
+import { experienceEndDate, experienceTimelineYears } from "./experience-dates.ts";
+
+test("a timeline ending with December 2026 does not show a 2027 boundary", () => {
+  assert.deepEqual(experienceTimelineYears(2022 * 12, 2027 * 12), [2022, 2023, 2024, 2025, 2026]);
+});
+
+test("2027 is included only when the timeline contains months in 2027", () => {
+  assert.deepEqual(experienceTimelineYears(2026 * 12, 2027 * 12 + 1), [2026, 2027]);
+});
 
 test("an ongoing November 2026 role spans to the current month", () => {
   assert.deepEqual(

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { experienceEndDate } from "@/lib/experience-dates";
+import { experienceEndDate, experienceTimelineYears } from "@/lib/experience-dates";
 
 export const Route = createFileRoute("/experience")({
   staticData: { sitemap: true },
@@ -401,10 +401,8 @@ function ExperiencePage() {
   const labelGap =
     axisWidth !== null ? Math.max(24, Math.min(LABEL_GAP, sideSpace - 120)) : LABEL_GAP;
 
-  const startYear = Math.floor(min / 12);
-  const endYear = Math.floor(max / 12);
   const years: { year: number; top: number }[] = [];
-  for (let y = startYear; y <= endYear; y++) {
+  for (const y of experienceTimelineYears(min, max)) {
     const jan = Math.min(Math.max(monthIndex(y, 1), min), max);
     years.push({ year: y, top: topPx(jan) });
   }

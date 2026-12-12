@@ -1,5 +1,4 @@
 # Tasks
 
-- [x] Add the blue Technical Consultant Trainee experience at Jarvis Consulting Group starting November 2026.
-- [x] Keep the displayed end date blank: “November 2026 -”, without “Present”.
-- [x] Verify the timeline on desktop and mobile.
+- [x] Remove the misleading 2027 year line at the end of December 2026.
+- [x] Verify the year boundaries with tests and the running Experience page.
