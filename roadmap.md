@@ -1,5 +1,5 @@
 # Tasks
 
-- [x] Restrict repository previews to the portfolio's existing repositories.
-- [x] Test rejected requests and approved raw README fallback; check the Projects page.
-- [x] Mark only the selected security finding as fixed.
+- [x] Verify both selected GitHub request findings are resolved by the existing repository restriction.
+- [x] Test direct README, repository-details and fallback requests.
+- [x] Mark only the two selected findings as fixed.
